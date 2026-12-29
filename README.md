@@ -137,6 +137,8 @@ sh deploy.sh
 
 VPS com Docker Compose + Traefik (TLS automático), nginx na frente do Gunicorn e
 PostgreSQL + Redis em containers separados. Mídia e logs ficam em volumes no host.
+O nginx não publica porta no host (acesso somente pelo Traefik pela rede `proxy`);
+PostgreSQL usa `shared_buffers=48MB` (limite 128 MB) e Redis `maxmemory 48mb` (limite 64 MB).
 
 ---
 
